@@ -17,7 +17,7 @@ Cloud Sentinel AI is a production-ready platform that autonomously detects, inve
 
 ```mermaid
 flowchart TB
-    subgraph SCAN["🔍 Phase 1: Deterministic Scanning"]
+    subgraph SCAN["Phase 1: Deterministic Scanning"]
         A[Terraform HCL] --> B[Checkov Static Analysis]
         A --> C[Terraform Plan]
         C --> D[OPA Policy Evaluation]
@@ -25,28 +25,28 @@ flowchart TB
         D --> E
     end
 
-    subgraph INVESTIGATE["🧠 Phase 2: AI Investigation"]
+    subgraph INVESTIGATE["Phase 2: AI Investigation"]
         E --> F[LangGraph Agent]
-        F --> G[AWS Topology Context<br/>(Mock/Real)]
+        F --> G[AWS Topology Context Mock/Real]
         F --> H[Prompt Injection Defense]
-        F --> I[Structured Verdict<br/>TRUE_RISK / FALSE_POSITIVE<br/>Score 0-10, Confidence 0-1]
-        I --> J[16 True Risks<br/>11% Noise Reduced]
+        F --> I[Structured Verdict\nTRUE_RISK / FALSE_POSITIVE\nScore 0-10, Confidence 0-1]
+        I --> J[16 True Risks\n11% Noise Reduced]
     end
 
-    subgraph REMEDIATE["🔧 Phase 3: AI Remediation"]
+    subgraph REMEDIATE["Phase 3: AI Remediation"]
         J --> K[Pattern-Based Patches]
-        K --> L[S3 PAB Rules<br/>CKV_AWS_53-56]
-        K --> M[SG Rules<br/>CKV_AWS_24, OPA-AWS-002/003]
+        K --> L[S3 PAB Rules\nCKV_AWS_53-56]
+        K --> M[SG Rules\nCKV_AWS_24, OPA-AWS-002/003]
         L --> N[Unified Diffs]
         M --> N
         N --> O[4-Gate Validation]
     end
 
-    subgraph VALIDATE["🛡️ Phase 4: 4-Gate Sandbox"]
+    subgraph VALIDATE["Phase 4: 4-Gate Sandbox"]
         O --> P[Gate 1: terraform validate]
-        O --> Q[Gate 2: terraform plan<br/>Anti-Destruction Guardrails]
-        O --> R[Gate 3: Checkov ✓]
-        O --> S[Gate 4: OPA Policy ✓]
+        O --> Q[Gate 2: terraform plan\nAnti-Destruction Guardrails]
+        O --> R[Gate 3: Checkov]
+        O --> S[Gate 4: OPA Policy]
         P --> T[Per-Gate Status Tracking]
         Q --> T
         R --> T
@@ -54,7 +54,7 @@ flowchart TB
         T --> U[PASSED / FAILED / BLOCKED / SKIPPED]
     end
 
-    subgraph GOVERN["👤 Phase 5: Human Governance"]
+    subgraph GOVERN["Phase 5: Human Governance"]
         U --> V[React Dashboard]
         V --> W[Side-by-Side HCL Diff]
         V --> X[Gate Pipeline Visualization]
@@ -92,31 +92,31 @@ flowchart TB
 
 ```mermaid
 graph TB
-    subgraph CLIENT["Frontend (React 19 + TypeScript)"]
+    subgraph CLIENT["Frontend React 19 TypeScript"]
         UI1[Landing Page]
         UI2[Login / Demo Tokens]
-        UI3[Dashboard<br/>Scans / Findings / Remediations]
-        UI4[Settings<br/>Profile / Security / Appearance]
-        UI5[Remediation Views<br/>Diff / Gates / HCL / Approve]
+        UI3[Dashboard\nScans / Findings / Remediations]
+        UI4[Settings\nProfile / Security / Appearance]
+        UI5[Remediation Views\nDiff / Gates / HCL / Approve]
     end
 
-    subgraph API["Backend API (FastAPI)"]
-        AUTH[/auth/*<br/>JWT + RBAC]
-        SCANS[/scans/*<br/>Scan / Investigate / Remediate]
-        REMED[/remediations/*<br/>Approve / Reject]
-        HEALTH[/health]
+    subgraph API["Backend API FastAPI"]
+        AUTH[auth/*\nJWT + RBAC]
+        SCANS[scans/*\nScan / Investigate / Remediate]
+        REMED[remediations/*\nApprove / Reject]
+        HEALTH[health]
     end
 
     subgraph CORE["Core Services"]
-        SCANNER[Scanner Service<br/>Checkov + OPA Runner]
-        INVEST[Investigator Agent<br/>LangGraph + Heuristic]
-        REMEDIATOR[Remediator Agent<br/>Patterns + Diffs]
-        VALIDATOR[Patch Validator<br/>4-Gate Sandbox]
-        DB[(SQLite + WAL Mode<br/>Alembic Migrations)]
+        SCANNER[Scanner Service\nCheckov + OPA Runner]
+        INVEST[Investigator Agent\nLangGraph + Heuristic]
+        REMEDIATOR[Remediator Agent\nPatterns + Diffs]
+        VALIDATOR[Patch Validator\n4-Gate Sandbox]
+        DB[(SQLite + WAL Mode\nAlembic Migrations)]
     end
 
     subgraph EXTERNAL["External Systems"]
-        AWS[AWS Read-Only API<br/>(Mock/Real)]
+        AWS[AWS Read-Only API Mock/Real]
         TF[Terraform CLI]
         CHECKOV[Checkov Binary]
         OPA[OPA Engine]
@@ -156,18 +156,18 @@ graph TB
 ```mermaid
 flowchart LR
     subgraph PATCH["AI Generated Patch"]
-        P[Unified Diff<br/>HCL Patch]
+        P[Unified Diff\nHCL Patch]
     end
 
-    subgraph GATES["4-Gate Validation (Parallel Where Possible)"]
-        G1[Gate 1<br/>terraform validate<br/>Syntax & Structure]
-        G2[Gate 2<br/>terraform plan<br/>Stateful Anti-Destruction<br/>Replace Detection<br/>Cost Estimate]
-        G3[Gate 3<br/>Checkov Scan<br/>Policy Compliance]
-        G4[Gate 4<br/>OPA Eval<br/>Custom Guardrails]
+    subgraph GATES["4-Gate Validation Parallel Where Possible"]
+        G1[Gate 1\nterraform validate\nSyntax & Structure]
+        G2[Gate 2\nterraform plan\nStateful Anti-Destruction\nReplace Detection\nCost Estimate]
+        G3[Gate 3\nCheckov Scan\nPolicy Compliance]
+        G4[Gate 4\nOPA Eval\nCustom Guardrails]
     end
 
     subgraph RESULT["Aggregated Result"]
-        R[PASSED / FAILED_POLICY<br/>BLOCKED_DESTRUCTIVE<br/>SKIPPED_NO_PATTERN]
+        R[PASSED / FAILED_POLICY\nBLOCKED_DESTRUCTIVE\nSKIPPED_NO_PATTERN]
     end
 
     P --> G1
@@ -214,7 +214,7 @@ sequenceDiagram
     API->>DB: Save findings
     API-->>Frontend: Scan ID + Findings
 
-    User->>Frontend: Click "Investigate"
+    User->>Frontend: Click Investigate
     Frontend->>API: POST /scans/{id}/investigate
     API->>Investigator: Run per finding
     Investigator->>AWS: Get topology context
@@ -223,7 +223,7 @@ sequenceDiagram
     API->>DB: Update findings
     API-->>Frontend: Investigation results
 
-    User->>Frontend: Click "Remediate"
+    User->>Frontend: Click Remediate
     Frontend->>API: POST /scans/{id}/remediate
     API->>Remediator: Generate patches
     Remediator->>GEMINI: Create fixes (fallback: patterns)
@@ -237,7 +237,7 @@ sequenceDiagram
     API-->>Frontend: 16 Remediations w/ gate status
 
     User->>Frontend: Review Diff + Gates
-    User->>Frontend: Click "Approve"
+    User->>Frontend: Click Approve
     Frontend->>API: POST /remediations/{id}/approve
     API->>DB: Log approval (immutable)
     API-->>Frontend: Approved
@@ -457,7 +457,7 @@ frontend/src/
 
 ```mermaid
 graph LR
-    subgraph COLORS["🎨 Color Palette"]
+    subgraph COLORS["Color Palette"]
         C1[Brand: Emerald 50-950]
         C2[Surface: Slate 50-950]
         C3[Success: Green]
@@ -466,24 +466,24 @@ graph LR
         C6[Info: Blue]
     end
 
-    subgraph TYPO["📝 Typography"]
+    subgraph TYPO["Typography"]
         T1[Font Sans: Inter]
         T2[Font Mono: JetBrains Mono]
         T3[Scale: xs-4xl]
     end
 
-    subgraph SPACING["📏 Spacing"]
+    subgraph SPACING["Spacing"]
         S1[0-96 scale]
         S2[Custom: 18, 88, 128]
     end
 
-    subgraph EFFECTS["✨ Effects"]
+    subgraph EFFECTS["Effects"]
         E1[Shadows: soft, card, elevated]
         E2[Radius: md-3xl]
         E3[Animations: fade, slide, pulse, spin]
     end
 
-    subgraph THEMES["🌓 Themes"]
+    subgraph THEMES["Themes"]
         TH1[Light Mode]
         TH2[Dark Mode]
         TH3[System Preference]
