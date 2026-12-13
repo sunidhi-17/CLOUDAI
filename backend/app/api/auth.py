@@ -61,7 +61,7 @@ async def get_demo_tokens():
     
     WARNING: Only for development/testing. Remove in production!
     """
-    if settings.SECRET_KEY == "dev-secret-key-change-in-production-min-32-chars":
+    if settings.SECRET_KEY == "dev-secret-key-change-in-production":
         return create_demo_tokens()
     raise HTTPException(
         status_code=status.HTTP_403_FORBIDDEN,
